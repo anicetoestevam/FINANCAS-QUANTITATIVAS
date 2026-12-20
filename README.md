@@ -3,7 +3,7 @@
 > **Modelagem Matemática, Gestão de Risco e Estratégias de Mercado**  
 > Material teórico, fórmulas, exercícios resolvidos e implementação prática em Python com foco em dados reais da B3 e mercados internacionais.
 
-> Material didático estruturado em **6 módulos** e aplicação de fórmula adaptado para o contexto do mercado brasileiro (https://colab.research.google.com/drive/15RMJjUdey0Nv6f-NNkI2GWiW8rkHjSzQ#scrollTo=kUHAOR6lI-73).
+> Material didático estruturado em **6 módulos** e aplicação de fórmula adaptado para o contexto do mercado brasileiro via colab (https://colab.research.google.com/drive/15RMJjUdey0Nv6f-NNkI2GWiW8rkHjSzQ#scrollTo=kUHAOR6lI-73).
 
 
 ---
