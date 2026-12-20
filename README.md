@@ -9,7 +9,7 @@
 
 | Recurso | Link |
 | :--- | :--- |
-| **Analista de Mercado (Indicadores)** | Aplicativo ([streamlit.app](https://github.com/anicetoestevam/ANALISTA-MERCADO) |
+| **Analista de Mercado (Indicadores)** | Aplicativo ([streamlit.app](https://github.com/anicetoestevam/ANALISTA-MERCADO)) |
 | **Renda Fixa** | Renda Fixa com Python ([GitHub](https://github.com/anicetoestevam/RENDA-FIXA-COM-PYTHON)) |
 | **Renda Variável** | Renda Variável com Python  ([GitHub](https://github.com/anicetoestevam/RENDA-VARIAVEL-PYTHON))|
 
