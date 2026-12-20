@@ -107,9 +107,9 @@ Abra o arquivo 'Modelagem_Matemática,_Gestão_de_Risco_e_Estratégias_de_Mercad
 - Ambiente Produtivo: Os scripts fornecidos têm fins estritamente didáticos. Eles não incorporam custos de transação, slippage, impostos, restrições de liquidez ou mecanismos de recalibração periódica, que são essenciais em sistemas de trading reais.
 - Premissas dos Modelos:
 
-  Black-Scholes: Assume volatilidade constante. No mercado real, trabalha-se com superfícies de volatilidade implícita e modelos estocásticos (ex: Heston).
-  VaR Paramétrico: Assume distribuição normal dos retornos. Em ativos com caudas pesadas (fat tails), prefira comparar com o VaR Histórico ou CVaR (Expected Shortfall).
-  Critério de Kelly: O Kelly pleno maximiza o crescimento geométrico assintótico, mas às custas de drawdowns severos. Na prática, gestões profissionais utilizam Half-Kelly (f*/2) ou Quarter-Kelly (f*/4).
+  - Black-Scholes: Assume volatilidade constante. No mercado real, trabalha-se com superfícies de volatilidade implícita e modelos estocásticos (ex: Heston).
+  - VaR Paramétrico: Assume distribuição normal dos retornos. Em ativos com caudas pesadas (fat tails), prefira comparar com o VaR Histórico ou CVaR (Expected Shortfall).
+  - Critério de Kelly: O Kelly pleno maximiza o crescimento geométrico assintótico, mas às custas de drawdowns severos. Na prática, gestões profissionais utilizam Half-Kelly (f*/2) ou Quarter-Kelly (f*/4).
 
 
 ---
