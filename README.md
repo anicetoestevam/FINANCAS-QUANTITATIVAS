@@ -115,13 +115,13 @@ Abra o arquivo 'Modelagem_Matemática,_Gestão_de_Risco_e_Estratégias_de_Mercad
 ---
 ## Referências Bibliográficas
 
-  Black, F., Scholes, M., & Merton, R. (1973). The Pricing of Options and Corporate Liabilities.
-  Markowitz, H. (1952). Portfolio Selection.
-  Engle, R. (1982). Autoregressive Conditional Heteroscedasticity.
-  Bollerslev, T. (1986). Generalized Autoregressive Conditional Heteroskedasticity.
-  Kelly, J. (1956). A New Interpretation of Information Rate.
-  Kalman, R. (1960). A New Approach to Linear Filtering and Prediction Problems.
-  Paolucci, R. Quant Guild Library (https://github.com/romanmichaelpaolucci/Quant-Guild-Library?spm=a2ty_o01.46894297.0.0.6c13c921oMabOd)
+  - Black, F., Scholes, M., & Merton, R. (1973). The Pricing of Options and Corporate Liabilities.
+  - Markowitz, H. (1952). Portfolio Selection.
+  - Engle, R. (1982). Autoregressive Conditional Heteroscedasticity.
+  - Bollerslev, T. (1986). Generalized Autoregressive Conditional Heteroskedasticity.
+  - Kelly, J. (1956). A New Interpretation of Information Rate.
+  - Kalman, R. (1960). A New Approach to Linear Filtering and Prediction Problems.
+  - Paolucci, R. Quant Guild Library (https://github.com/romanmichaelpaolucci/Quant-Guild-Library?spm=a2ty_o01.46894297.0.0.6c13c921oMabOd)
 
 
 
