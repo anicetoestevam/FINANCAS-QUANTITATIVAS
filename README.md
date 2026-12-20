@@ -5,8 +5,17 @@
 
 > Material didático estruturado em **6 módulos** e aplicação de fórmula adaptado para o contexto do mercado brasileiro via colab (https://colab.research.google.com/drive/15RMJjUdey0Nv6f-NNkI2GWiW8rkHjSzQ#scrollTo=kUHAOR6lI-73).
 
+## Links de outros repositórios similares
+
+| Recurso | Link |
+| :--- | :--- |
+| **Analista de Mercado (Indicadores)** | Aplicativo ([streamlit.app](https://github.com/anicetoestevam/ANALISTA-MERCADO) |
+| **Renda Fixa** | Renda Fixa com Python ([GitHub](https://github.com/anicetoestevam/RENDA-FIXA-COM-PYTHON)) |
+| **Renda Variável** | Renda Variável com Python  ([GitHub](https://github.com/anicetoestevam/RENDA-VARIAVEL-PYTHON))|
+
 
 ---
+
 
 ## Sumário
 
