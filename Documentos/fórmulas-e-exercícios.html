@@ -1,0 +1,397 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Material de Finanças Quantitativas</title>
+    
+    <script>
+        MathJax = {
+            tex: {
+                inlineMath: [['$', '$'], ['\\(', '\\)']],
+                displayMath: [['$$', '$$'], ['\\[', '\\]']]
+            }
+        };
+    </script>
+    <script src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js"></script>
+    
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        body { font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif; line-height: 1.7; color: #333; background: #f9f9f9; }
+        header { background: #1a2a3a; color: white; padding: 2.5rem 2rem; text-align: center; }
+        header h1 { font-size: 2.2rem; font-weight: 600; letter-spacing: 0.5px; }
+        header p { font-size: 1.1rem; opacity: 0.85; margin-top: 0.5rem; }
+        nav { background: #fff; padding: 1rem 2rem; box-shadow: 0 2px 4px rgba(0,0,0,0.05); position: sticky; top: 0; z-index: 100; border-bottom: 1px solid #e0e0e0; }
+        nav ul { list-style: none; display: flex; justify-content: center; flex-wrap: wrap; gap: 0.5rem; }
+        nav a { color: #1a2a3a; text-decoration: none; padding: 0.5rem 1rem; border-radius: 4px; transition: all 0.2s; font-weight: 500; font-size: 0.95rem; }
+        nav a:hover { background: #1a2a3a; color: white; }
+        .container { max-width: 1000px; margin: 2rem auto; padding: 0 2rem; }
+        .module { background: white; border-radius: 8px; padding: 2.5rem; margin-bottom: 2.5rem; box-shadow: 0 2px 8px rgba(0,0,0,0.06); border: 1px solid #eaeaea; }
+        .module-header { border-bottom: 2px solid #1a2a3a; padding-bottom: 1rem; margin-bottom: 2rem; }
+        .module-header h2 { color: #1a2a3a; font-size: 1.8rem; font-weight: 600; }
+        .module-header .subtitle { color: #666; font-size: 1rem; margin-top: 0.3rem; }
+        .section { margin-bottom: 2rem; padding: 1.5rem; border-radius: 6px; }
+        .section-concept { background: #f4f7f9; border-left: 4px solid #2c5282; }
+        .section-formula { background: #fffaf0; border-left: 4px solid #c05621; }
+        .section-application { background: #f0fff4; border-left: 4px solid #276749; }
+        .section-exercises { background: #faf5ff; border-left: 4px solid #6b46c1; }
+        .section-answers { background: #fff5f5; border-left: 4px solid #c53030; }
+        .section h3 { margin-bottom: 1rem; font-size: 1.2rem; font-weight: 600; }
+        .section-concept h3 { color: #2c5282; }
+        .section-formula h3 { color: #c05621; }
+        .section-application h3 { color: #276749; }
+        .section-exercises h3 { color: #6b46c1; }
+        .section-answers h3 { color: #c53030; }
+        .formula-box { background: white; padding: 1.2rem; border-radius: 6px; margin: 1rem 0; overflow-x: auto; border: 1px solid #e2e8f0; text-align: center; }
+        ul, ol { margin-left: 1.5rem; margin-bottom: 1rem; }
+        li { margin-bottom: 0.5rem; }
+        .exercise { background: white; padding: 1.2rem; border-radius: 6px; margin-bottom: 1rem; border: 1px solid #e2e8f0; }
+        .exercise-title { font-weight: 600; color: #4a5568; margin-bottom: 0.5rem; font-size: 0.95rem; text-transform: uppercase; letter-spacing: 0.5px; }
+        .exercise-level { display: inline-block; padding: 0.15rem 0.5rem; border-radius: 4px; font-size: 0.75rem; font-weight: 600; margin-left: 0.5rem; text-transform: uppercase; }
+        .level-beginner { background: #c6f6d5; color: #22543d; }
+        .level-intermediate { background: #feebc8; color: #7c2d12; }
+        .level-advanced { background: #fed7d7; color: #742a2a; }
+        table { width: 100%; border-collapse: collapse; margin: 1.5rem 0; background: white; border-radius: 6px; overflow: hidden; border: 1px solid #e2e8f0; }
+        th { background: #1a2a3a; color: white; padding: 0.8rem 1rem; text-align: left; font-weight: 500; }
+        td { padding: 0.8rem 1rem; border-bottom: 1px solid #e2e8f0; color: #4a5568; }
+        tr:last-child td { border-bottom: none; }
+        .warning { background: #fffaf0; border-left: 4px solid #dd6b20; padding: 1rem; margin: 1rem 0; border-radius: 4px; font-size: 0.95rem; }
+        .conclusion { background: #f0fff4; border-left: 4px solid #38a169; padding: 1rem; margin: 1rem 0; border-radius: 4px; font-weight: 500; color: #22543d; }
+        footer { background: #1a2a3a; color: #cbd5e0; text-align: center; padding: 1.5rem; margin-top: 3rem; font-size: 0.9rem; }
+        @media (max-width: 768px) { header h1 { font-size: 1.6rem; } .module { padding: 1.5rem; } nav ul { flex-direction: column; align-items: center; } }
+    </style>
+</head>
+<body>
+
+<header>
+    <h1>Finanças Quantitativas: Conceitos e Aplicações</h1>
+    <p>Modelagem Matemática, Gestão de Risco e Estratégias de Mercado</p>
+</header>
+
+<nav>
+    <ul>
+        <li><a href="#modulo1">1. GARCH</a></li>
+        <li><a href="#modulo2">2. Black-Scholes</a></li>
+        <li><a href="#modulo3">3. Portfólio</a></li>
+        <li><a href="#modulo4">4. Kelly e Vol. Drag</a></li>
+        <li><a href="#modulo5">5. VaR</a></li>
+        <li><a href="#modulo6">6. Kalman</a></li>
+        <li><a href="#resumo">Resumo</a></li>
+    </ul>
+</nav>
+
+<div class="container">
+
+    <section id="modulo1" class="module">
+        <div class="module-header">
+            <h2>Módulo 1: Modelagem de Volatilidade com GARCH(1,1)</h2>
+            <p class="subtitle">Previsão de volatilidade condicional e agrupamento de riscos</p>
+        </div>
+        
+        <div class="section section-concept">
+            <h3>O Conceito</h3>
+            <p>A volatilidade dos ativos financeiros não é constante ao longo do tempo. Ela exibe "memória" e tende a se agrupar (volatility clustering). Períodos de alta turbulência são frequentemente seguidos por mais turbulência, e períodos calmos por mais calma.</p>
+            <p>Modelos de média móvel simples falham porque atribuem peso igual a observações antigas e recentes. O modelo GARCH (Generalized Autoregressive Conditional Heteroskedasticity) resolve isso ao prever a variância de hoje com base em dois fatores:</p>
+            <ol>
+                <li>O tamanho do choque (retorno inesperado) do período anterior.</li>
+                <li>O nível de volatilidade que já estava presente no período anterior.</li>
+            </ol>
+        </div>
+        
+        <div class="section section-formula">
+            <h3>As Fórmulas</h3>
+            <p>Equação da Média (Retorno):</p>
+            <div class="formula-box">
+                $$r_t = \mu + \epsilon_t$$
+            </div>
+            <p>Equação da Variância Condicional (GARCH 1,1):</p>
+            <div class="formula-box">
+                $$\sigma_t^2 = \omega + \alpha \epsilon_{t-1}^2 + \beta \sigma_{t-1}^2$$
+            </div>
+            <ul>
+                <li>$\sigma_t^2$: Variância prevista para o período $t$.</li>
+                <li>$\omega$: Constante de longo prazo (geralmente muito pequena em dados diários).</li>
+                <li>$\alpha$: Peso do choque recente (notícia). Tipicamente entre 0.05 e 0.15.</li>
+                <li>$\beta$: Peso da memória (persistência da volatilidade). Tipicamente entre 0.80 e 0.95.</li>
+            </ul>
+            <div class="warning">
+                Condição de Estacionariedade: Para que a volatilidade não exploda ao infinito, é matematicamente necessário que $\omega > 0$, $\alpha \ge 0$, $\beta \ge 0$ e $\alpha + \beta < 1$.
+            </div>
+        </div>
+        
+        <div class="section section-application">
+            <h3>Aplicação Prática (Cenário de Mercado)</h3>
+            <p>Parâmetros calibrados para um índice de ações (dados diários): $\omega = 0.000002$, $\alpha = 0.08$, $\beta = 0.90$.</p>
+            <p>Dados do dia anterior ($t-1$): Volatilidade diária $\sigma_{t-1} = 1.2\%$ (ou $0.012$) e um choque negativo de retorno $\epsilon_{t-1} = -2.5\%$ (ou $-0.025$).</p>
+            
+            <p>Passo 1: Calcular o choque ao quadrado e a variância anterior ao quadrado.</p>
+            <p>$\epsilon_{t-1}^2 = (-0.025)^2 = 0.000625$</p>
+            <p>$\sigma_{t-1}^2 = (0.012)^2 = 0.000144$</p>
+            
+            <p>Passo 2: Aplicar a equação GARCH.</p>
+            <div class="formula-box">
+                $$\sigma_t^2 = 0.000002 + (0.08 \times 0.000625) + (0.90 \times 0.000144)$$
+                $$\sigma_t^2 = 0.000002 + 0.000050 + 0.0001296 = 0.0001816$$
+            </div>
+            
+            <p>Passo 3: Converter de volta para volatilidade (desvio padrão).</p>
+            <div class="formula-box">
+                $$\sigma_t = \sqrt{0.0001816} \approx 0.01347 \text{ ou } \mathbf{1.35\%} \text{ ao dia}$$
+            </div>
+            
+            <div class="conclusion">
+                A volatilidade diária prevista subiu de 1.20% para 1.35% como reação direta ao choque de 2.5% do dia anterior, demonstrando o mecanismo de agrupamento de volatilidade.
+            </div>
+        </div>
+    </section>
+
+    <section id="modulo2" class="module">
+        <div class="module-header">
+            <h2>Módulo 2: Precificação de Opções (Black-Scholes)</h2>
+            <p class="subtitle">Modelo de precificação de derivativos e sensibilidades (Gregas)</p>
+        </div>
+        
+        <div class="section section-concept">
+            <h3>O Conceito</h3>
+            <p>O modelo Black-Scholes-Merton (1973) determina o preço teórico justo de uma opção europeia, assumindo que o preço do ativo subjacente segue um Movimento Browniano Geométrico, que não há oportunidades de arbitragem e que é possível montar uma carteira de hedge dinâmico que elimina o risco direcional.</p>
+            <p>As "Gregas" são as derivadas parciais da fórmula de precificação em relação a cada um dos seus inputs, servindo como métricas de risco para a gestão da posição.</p>
+        </div>
+        
+        <div class="section section-formula">
+            <h3>As Fórmulas</h3>
+            <p>Preço da Call Européia:</p>
+            <div class="formula-box">
+                $$C = S_0 N(d_1) - K e^{-rT} N(d_2)$$
+            </div>
+            <p>Onde:</p>
+            <div class="formula-box">
+                $$d_1 = \frac{\ln\left(\frac{S_0}{K}\right) + \left(r + \frac{\sigma^2}{2}\right)T}{\sigma \sqrt{T}}, \quad d_2 = d_1 - \sigma \sqrt{T}$$
+            </div>
+            <p>Principais Gregas para uma Call:</p>
+            <div class="formula-box">
+                $$\Delta = N(d_1), \quad \Gamma = \frac{N'(d_1)}{S_0 \sigma \sqrt{T}}, \quad \nu = S_0 \sqrt{T} N'(d_1)$$
+            </div>
+            <p><em>($N(\cdot)$ é a função de distribuição acumulada da normal padrão, e $N'(\cdot)$ é a sua função de densidade).</em></p>
+        </div>
+        
+        <div class="section section-application">
+            <h3>Aplicação Prática (Cenário de Mercado)</h3>
+            <p>Ativo: Ação de grande liquidez. Preço atual ($S_0$) = R$ 100,00. Strike ($K$) = R$ 100,00 (Opção ATM). Prazo ($T$) = 30 dias úteis $\approx 30/252 = 0.119$ anos. Taxa livre de risco anual ($r$) = 10% (0.10). Volatilidade anualizada implícita ($\sigma$) = 30% (0.30).</p>
+            
+            <p>Passo 1: Calcular $d_1$ e $d_2$.</p>
+            <p>$d_1 = \frac{\ln(1) + (0.10 + 0.30^2/2) \times 0.119}{0.30 \times \sqrt{0.119}} = \frac{0 + (0.145 \times 0.119)}{0.30 \times 0.345} = \frac{0.017255}{0.1035} \approx 0.1667$</p>
+            <p>$d_2 = 0.1667 - 0.1035 = 0.0632$</p>
+            
+            <p>Passo 2: Consultar a distribuição normal acumulada.</p>
+            <p>$N(d_1) \approx 0.5662$ e $N(d_2) \approx 0.5252$</p>
+            
+            <p>Passo 3: Calcular o prêmio da opção.</p>
+            <div class="formula-box">
+                $$C = 100 \times 0.5662 - 100 \times e^{-0.10 \times 0.119} \times 0.5252$$
+                $$C = 56.62 - 100 \times 0.9881 \times 0.5252 \approx 56.62 - 51.89 = \mathbf{R\$ 4.73}$$
+            </div>
+        </div>
+    </section>
+
+    <section id="modulo3" class="module">
+        <div class="module-header">
+            <h2>Módulo 3: Otimização de Portfólio e Decorelação</h2>
+            <p class="subtitle">Alocação de ativos, risco sistemático e proteção em crises</p>
+        </div>
+        
+        <div class="section section-concept">
+            <h3>O Conceito</h3>
+            <p>A Teoria Moderna do Portfólio (Markowitz, 1952) demonstra que a diversificação elimina o risco idiossincrático (específico de cada ativo), restando apenas o risco sistemático (de mercado). No entanto, em períodos de estresse macroeconômico, as correlações entre ativos de risco tendem a convergir para 1, fazendo com que a diversificação tradicional falhe exatamente quando mais se precisa dela.</p>
+            <p>Para mitigar isso, gestores quantitativos buscam a <strong>decorelação física</strong>: alocar capital em estratégias ou classes de ativos ortogonais ao mercado de ações (como managed futures, arbitragem estatística ou ativos reais), que possuem fontes de retorno independentes do Beta de mercado.</p>
+        </div>
+        
+        <div class="section section-formula">
+            <h3>As Fórmulas</h3>
+            <p>Pesos ótimos de Markowitz (maximizando o retorno para um dado nível de risco, sem restrições de venda a descoberto):</p>
+            <div class="formula-box">
+                $$w^* = \frac{\Sigma^{-1}(\mu - r_f \mathbf{1})}{\mathbf{1}^T \Sigma^{-1}(\mu - r_f \mathbf{1})}$$
+            </div>
+            <p>Exposição ao risco de mercado (CAPM):</p>
+            <div class="formula-box">
+                $$\beta_p = \frac{\text{Cov}(R_p, R_m)}{\text{Var}(R_m)}$$
+            </div>
+            <p><em>Um portfólio com $\beta_p > 1$ amplifica os movimentos do mercado. Em um cenário de queda de 20% do mercado, um portfólio com $\beta = 1.5$ tende a cair 30%, sofrendo severamente com o arrasto de volatilidade.</em></p>
+        </div>
+    </section>
+
+    <section id="modulo4" class="module">
+        <div class="module-header">
+            <h2>Módulo 4: Critério de Kelly e Volatility Drag</h2>
+            <p class="subtitle">Dimensionamento de posição e a matemática do crescimento geométrico</p>
+        </div>
+        
+        <div class="section section-concept">
+            <h3>O Conceito</h3>
+            <p>O <strong>Volatility Drag</strong> (Arrasto de Volatilidade) é o fenômeno matemático pelo qual oscilações severas reduzem o crescimento geométrico do capital, mesmo que o retorno aritmético médio seja positivo. Perder 50% do capital exige um ganho de 100% apenas para retornar ao ponto de partida.</p>
+            <p>O <strong>Critério de Kelly</strong> (1956) determina a fração exata do capital que deve ser alocada em uma oportunidade com vantagem estatística (edge) para maximizar a taxa de crescimento geométrico de longo prazo, evitando a ruína.</p>
+        </div>
+        
+        <div class="section section-formula">
+            <h3>As Fórmulas</h3>
+            <p>Aproximação do Retorno Geométrico (Volatility Drag):</p>
+            <div class="formula-box">
+                $$R_g \approx R_a - \frac{1}{2} \sigma^2$$
+            </div>
+            <p><em>Onde $R_g$ é o retorno geométrico (realizado), $R_a$ é o retorno aritmético (esperado) e $\sigma^2$ é a variância. A volatilidade subtrai diretamente do crescimento real.</em></p>
+            
+            <p>Critério de Kelly (Versão Contínua para Trading):</p>
+            <div class="formula-box">
+                $$f^* = \frac{\mu - r_f}{\sigma^2}$$
+            </div>
+            <div class="warning">
+                Na prática institucional, utiliza-se o "Half-Kelly" ($f^*/2$) ou "Quarter-Kelly" ($f^*/4$). O Kelly pleno maximiza o crescimento, mas produz drawdowns que são psicologicamente e operacionalmente insustentáveis para a maioria dos fundos.
+            </div>
+        </div>
+        
+        <div class="section section-application">
+            <h3>Aplicação Prática</h3>
+            <p>Cenário de Volatility Drag: Uma estratégia tem retorno aritmético anual esperado de 15% ($R_a = 0.15$) e volatilidade anual de 25% ($\sigma = 0.25$).</p>
+            <div class="formula-box">
+                $$R_g \approx 0.15 - 0.5 \times (0.25)^2 = 0.15 - 0.5 \times 0.0625 = 0.15 - 0.03125 = \mathbf{11.875\%}$$
+            </div>
+            <p>O arrasto de volatilidade "consome" 3.125% do retorno anual esperado.</p>
+            
+            <p>Cenário de Kelly: Estratégia com taxa de acerto $p = 0.55$, taxa de erro $q = 0.45$, e razão de retorno/risco (odds) $b = 1.2$ (ganha R$ 1,20 para cada R$ 1,00 arriscado).</p>
+            <div class="formula-box">
+                $$f^* = p - \frac{q}{b} = 0.55 - \frac{0.45}{1.2} = 0.55 - 0.375 = \mathbf{0.175} \text{ (17.5\% do capital)}$$
+            </div>
+        </div>
+    </section>
+
+    <section id="modulo5" class="module">
+        <div class="module-header">
+            <h2>Módulo 5: Value at Risk (VaR) e Gestão de Risco</h2>
+            <p class="subtitle">Mensuração de perda máxima e limites de exposição</p>
+        </div>
+        
+        <div class="section section-concept">
+            <h3>O Conceito</h3>
+            <p>O Value at Risk (VaR) quantifica o nível de risco financeiro de uma carteira em um horizonte de tempo específico e com um determinado nível de confiança. Ele responde à pergunta: "Qual é a pior perda esperada em condições normais de mercado?"</p>
+            <p>É fundamental notar que o VaR não mede a magnitude da perda além do percentil definido. Para capturar o risco de cauda (tail risk), utiliza-se o Expected Shortfall (CVaR), que calcula a média das perdas que excedem o limite do VaR.</p>
+        </div>
+        
+        <div class="section section-formula">
+            <h3>As Fórmulas</h3>
+            <p>VaR Paramétrico (supondo distribuição normal dos retornos):</p>
+            <div class="formula-box">
+                $$\text{VaR}_\alpha = -\left( \mu - z_\alpha \sigma \right) \times \text{Valor do Portfólio}$$
+            </div>
+            <ul>
+                <li>$z_{0.95} = 1.645$ (para 95% de confiança, 1 cauda)</li>
+                <li>$z_{0.99} = 2.326$ (para 99% de confiança, 1 cauda)</li>
+            </ul>
+        </div>
+        
+        <div class="section section-application">
+            <h3>Aplicação Prática</h3>
+            <p>Portfólio de Renda Variável: Valor = R$ 10.000.000,00. Volatilidade diária estimada ($\sigma$) = 1.2% (0.012). Retorno médio diário esperado ($\mu$) $\approx 0$.</p>
+            
+            <p>VaR de 95% para 1 dia:</p>
+            <div class="formula-box">
+                $$\text{VaR}_{0.95} = -(0 - 1.645 \times 0.012) \times 10.000.000 = 0.01974 \times 10.000.000 = \mathbf{R\$ 197.400,00}$$
+            </div>
+            
+            <p>VaR de 99% para 1 dia:</p>
+            <div class="formula-box">
+                $$\text{VaR}_{0.99} = -(0 - 2.326 \times 0.012) \times 10.000.000 = 0.027912 \times 10.000.000 = \mathbf{R\$ 279.120,00}$$
+            </div>
+        </div>
+    </section>
+
+    <section id="modulo6" class="module">
+        <div class="module-header">
+            <h2>Módulo 6: Filtro de Kalman e Mean Reversion</h2>
+            <p class="subtitle">Estimação de estado dinâmico para trading estatístico</p>
+        </div>
+        
+        <div class="section section-concept">
+            <h3>O Conceito</h3>
+            <p>O Filtro de Kalman é um algoritmo recursivo que estima o estado interno não observável de um sistema dinâmico a partir de uma série de medições ruidosas. No contexto de trading quantitativo, ele é amplamente utilizado em estratégias de Pairs Trading (arbitragem estatística) para estimar dinamicamente o "preço justo" ou a relação de hedge (beta dinâmico) entre dois ativos, sem depender de janelas de tempo fixas como as médias móveis tradicionais.</p>
+        </div>
+        
+        <div class="section section-formula">
+            <h3>As Fórmulas</h3>
+            <p>Algoritmo do Filtro de Kalman (Etapa de Atualização):</p>
+            <div class="formula-box">
+                $$K_t = P_{t|t-1} H^T (H P_{t|t-1} H^T + R)^{-1}$$
+                $$\hat{x}_{t|t} = \hat{x}_{t|t-1} + K_t (z_t - H \hat{x}_{t|t-1})$$
+                $$P_{t|t} = (I - K_t H) P_{t|t-1}$$
+            </div>
+            <ul>
+                <li>$K_t$: Ganho de Kalman (determina o peso dado à nova observação em relação à estimativa anterior).</li>
+                <li>$\hat{x}_{t|t}$: Estimativa atualizada do estado (ex: preço justo ou coeficiente de hedge).</li>
+                <li>$z_t$: Observação real do mercado (preço de mercado).</li>
+                <li>$P_t$: Covariância do erro de estimativa (incerteza do modelo).</li>
+            </ul>
+        </div>
+    </section>
+
+    <section id="resumo" class="module">
+        <div class="module-header">
+            <h2>Resumo dos Módulos</h2>
+            <p class="subtitle">Visão geral das fórmulas-chave e aplicações práticas</p>
+        </div>
+        
+        <table>
+            <thead>
+                <tr>
+                    <th>Módulo</th>
+                    <th>Tema Principal</th>
+                    <th>Fórmula-Chave</th>
+                    <th>Aplicação de Mercado</th>
+                </tr>
+            </thead>
+            <tbody>
+                <tr>
+                    <td>1</td>
+                    <td>GARCH(1,1)</td>
+                    <td>$\sigma_t^2 = \omega + \alpha \epsilon_{t-1}^2 + \beta \sigma_{t-1}^2$</td>
+                    <td>Previsão de volatilidade dinâmica e ajuste de margens.</td>
+                </tr>
+                <tr>
+                    <td>2</td>
+                    <td>Black-Scholes</td>
+                    <td>$C = S_0 N(d_1) - K e^{-rT} N(d_2)$</td>
+                    <td>Precificação de derivativos e gestão de risco via Gregas.</td>
+                </tr>
+                <tr>
+                    <td>3</td>
+                    <td>Otimização de Portfólio</td>
+                    <td>$w^* = \frac{\Sigma^{-1}(\mu - r_f \mathbf{1})}{\mathbf{1}^T \Sigma^{-1}(\mu - r_f \mathbf{1})}$</td>
+                    <td>Alocação de ativos e construção de carteiras eficientes.</td>
+                </tr>
+                <tr>
+                    <td>4</td>
+                    <td>Kelly e Vol. Drag</td>
+                    <td>$f^* = \frac{\mu - r_f}{\sigma^2}$</td>
+                    <td>Dimensionamento de posição e preservação de capital.</td>
+                </tr>
+                <tr>
+                    <td>5</td>
+                    <td>Value at Risk (VaR)</td>
+                    <td>$\text{VaR}_\alpha = -(\mu - z_\alpha \sigma) \times \text{Valor}$</td>
+                    <td>Limites de risco diário e requisitos de capital regulatório.</td>
+                </tr>
+                <tr>
+                    <td>6</td>
+                    <td>Filtro de Kalman</td>
+                    <td>$\hat{x}_{t|t} = \hat{x}_{t|t-1} + K_t (z_t - H \hat{x}_{t|t-1})$</td>
+                    <td>Estimação de preço justo e estratégias de mean reversion.</td>
+                </tr>
+            </tbody>
+        </table>
+    </section>
+
+</div>
+
+<footer>
+    <p>Material de Referência para Estudos em Finanças Quantitativas</p>
+</footer>
+
+</body>
+</html>
