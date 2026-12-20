@@ -1,4 +1,4 @@
-# Curso de Finanças Quantitativas
+# Finanças Quantitativas e suas fórmulas
 
 > **Modelagem Matemática, Gestão de Risco e Estratégias de Mercado**  
 > Material teórico, fórmulas, exercícios resolvidos e implementação prática em Python com foco em dados reais da B3 e mercados internacionais.
